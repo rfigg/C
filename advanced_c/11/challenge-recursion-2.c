@@ -32,3 +32,17 @@ int main(void) {
     return 0;
 }
 
+/* Results:
+Again he asks user for input and prints explanation.
+Rather than swapping variables he just calls the function with vars swapped (cool)
+Uses the subtraction rather than mod algorithm (supposedly less efficient)
+However uses a while loop with easier comparison (a != b) and is
+nice looking code
+while (a != b) {
+    if (a > b)
+        return gcd(a-b, b)
+    else
+        return gcd(a, b-a)
+}
+return a
+*/

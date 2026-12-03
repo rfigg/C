@@ -4,11 +4,8 @@ Suggests static, char pointer, pointer arithmetic and array to index
 */
 
 #include <stdio.h>
-#include <stdlib.h>
 
 #define MAXSIZE 255
-
-char result[MAXSIZE];
 
 char * reverse(char *s) {
     // algorithm idea
@@ -16,13 +13,11 @@ char * reverse(char *s) {
     // add current char to end of reversed string
     
     static int i = 0;       // static counter for result index
+    static char result[MAXSIZE];
 
-    if (*s != '\0') {       // until we reach the end
+    if (*s) {       // until we reach the end
         reverse(s + 1);     // call on rest of string
-        //printf("%d %s\n", i, s);    // temp test output
-        result[i] = *s;     // add char to result
-        //printf("%s\n", result);
-        i++;                // increment result char 
+        result[i++] = *s;     // add char to result and increment results char
     } else {
         i = 0;              // start result at index 0
     }
@@ -32,22 +27,22 @@ char * reverse(char *s) {
 }
 
 int main(void) {
-    //char s[MAXSIZE] = "studytonight";
-    char *s = NULL;
-
-    s = malloc(MAXSIZE * sizeof(s));
-    if (s == NULL) {
-        puts("Memory problems!");
-        exit(0);
-    }
+    char s[MAXSIZE];
 
     scanf("%s", s);
 
     printf("Original: %s\n", s);
     printf("Reversed: %s\n", reverse(s));
 
-    free(s);
-
     return 0;
 }
+
+/* Results:
+His is cleaner but the basic algorithm is the same.
+He avoids global var with 2 statics
+if condition doesn't need the != \0
+icrements i within results assignment (using post increment)
+Doesn't need malloc
+Still not sure why you don't need to add null char at end of string
+*/
 

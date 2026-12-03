@@ -21,3 +21,8 @@ int main()
     return 0;
 }
 
+/* Results:
+He asks for input and prints some explanation.
+Sum implementation basically identical. He has an extra local variable
+and an else statement where I used a guard clause.
+*/
