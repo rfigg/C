@@ -17,7 +17,7 @@ int main(void)
     union student var3 = {'A'};
     var2 = &var3;
     
-    printf("Union size: %zu\n\n", sizeof(var1));
+    printf("Union size: %zu bytes\n\n", sizeof(var1));
 
     var1.letterGrade = 'B';
     var1.roundedGrade = 88;
@@ -36,7 +36,9 @@ int main(void)
     var2->exactGrade = 98.8;
     printf("Exact grade: %f\n", (*var2).exactGrade);
 
-
     return 0;
 }
 
+/* Results:
+All correct. He didn't demonstrate the optional challenges
+*/
