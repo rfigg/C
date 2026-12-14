@@ -5,11 +5,12 @@ Take user input for 2 numbers
 
 #include <stdio.h>
 
-#define SUM(x,y) (x) + (y)
+#define SUM(x,y) (x + y)
 
 int main()
 {
-    int a, b;
+    int a = 0;
+    int b = 0;
 
     printf("First number: ");
     scanf("%d", &a);
@@ -20,3 +21,9 @@ int main()
 
     return 0;
 }
+
+/* Results
+Got the parentheses wrong, needed around whole expression even though
+it didn't matter in this case.
+Also didn't zero out vars
+*/

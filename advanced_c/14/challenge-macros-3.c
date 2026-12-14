@@ -4,12 +4,12 @@ Find square and cube of number with macros
 
 #include <stdio.h>
 
-#define SQUARE(x) (x) * (x)
-#define CUBE(x) (x) * (x) * (x)
+#define SQUARE(x) (x * x)
+#define CUBE(x) (x * x * x)
 
 int main()
 {
-    int a;
+    int a = 0;
 
     printf("Enter a number to square and cube: ");
     scanf("%d", &a);
@@ -19,4 +19,9 @@ int main()
 
     return 0;
 }
-    
+
+/* Results
+Again got parentheses wrong... no precedence within expression
+but should protect from around expression.
+Didn't zero out int, I guess that's good to do with input?
+*/

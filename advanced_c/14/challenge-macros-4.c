@@ -5,15 +5,15 @@ bonus: alphanumeric macro using alpha and digit macros
 
 #include <stdio.h>
 
-#define IS_UPPER(c) ((c) >= 'A' && (c) <= 'Z') ? 1 : 0
-#define IS_LOWER(c) ((c) >= 'a' && (c) <= 'z') ? 1 : 0
-#define IS_ALPHA(c) (IS_UPPER(c) || IS_LOWER(c)) ? 1 : 0
-#define IS_DIGIT(c) ((c) >= '0' && (c) <= '9') ? 1 : 0
-#define IS_ALPHANUMERIC(c) (IS_ALPHA(c) || IS_DIGIT(c)) ? 1 : 0
+#define IS_UPPER(c) (c >= 'A' && c <= 'Z')
+#define IS_LOWER(c) (c >= 'a' && c <= 'z')
+#define IS_ALPHA(c) (IS_UPPER(c) || IS_LOWER(c))
+#define IS_DIGIT(c) (c >= '0' && c <= '9')
+#define IS_ALPHANUMERIC(c) (IS_ALPHA(c) || IS_DIGIT(c))
 
 int main()
 {
-    char ch;
+    char ch = '\0';
 
     printf("Enter a character: ");
     scanf("%c", &ch);
@@ -30,3 +30,9 @@ int main()
 
     return 0;
 }
+
+/* Results:
+Again went parentheses crazy.
+Ternary unnecessary with comparisons returning 1 or 0.
+Init input char to null char.
+*/
