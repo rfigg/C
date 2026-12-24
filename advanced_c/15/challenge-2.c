@@ -8,7 +8,7 @@
 
 int sum(int x, int y, int z) {
   char c = 2;
-  int *a;
+  int *a = malloc(sizeof(int));
 
 #ifdef DEBUG
   fprintf(stderr, "x=%d\n", x);
@@ -64,3 +64,9 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
+/* Results - used for challenges 2 and 3
+cool macro for optional... replace fprintf with
+#define DEBUG(fmt, ...) fprintf(stderr, fmt, __VA_ARGS__)
+Fixed the sum function as per course solution, I think it introduces a memory leak :)
+Nothing to see for 3 and skipped 4
+*/
